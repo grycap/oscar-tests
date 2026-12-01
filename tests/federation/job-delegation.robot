@@ -180,7 +180,8 @@ Read Quota Resources
     ${source}=    GET    url=${ORIGIN_ENDPOINT}/system/quotas/user
     ...    headers=${HEADERS}    expected_status=200    verify=${ORIGIN_VERIFY}
     ${target}=    GET    url=${TARGET_ENDPOINT}/system/quotas/user
-    ...    headers=${HEADERS}    expected_status=200    verify=${TARGET_VERIFY}
+    ...    headers=${HEADERS}    expected_status=ANY    verify=${TARGET_VERIFY}
+    Quota Response Must Be 200    ${target}    ${TARGET_ENDPOINT}
     ${origin}=    Evaluate    json.loads($source.content)['resources']    modules=json
     ${destination}=    Evaluate    json.loads($target.content)['resources']    modules=json
     RETURN    ${origin}    ${destination}
