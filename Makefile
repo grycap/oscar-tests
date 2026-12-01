@@ -128,7 +128,8 @@ PARALLEL_API_SUITES := \
   tests/api/visibility.robot \
   tests/api/service-lifecycle.robot \
   tests/api/delete-not-own-service.robot \
-  tests/api/federation.robot
+  tests/api/federation.robot \
+  tests/api/synchronous-http-mode.robot
 
 # API suites that must run serially: they temporarily reduce global (MinIO) or
 # user memory quotas, so anything else deploying services or creating buckets
