@@ -47,18 +47,12 @@ OSCAR Get Missing User Secret Key
     Log    ${response.content}
     Should Be Equal As Strings    ${response.status_code}    404
 
-OSCAR Get User Secrets Without Parameters
-    [Documentation]    Get the user's secret without any `key` or `list` parameter returns 404.
-    [Tags]    get    secret
-    ${response}=    GET With Defaults    url=${OSCAR_ENDPOINT}/system/secrets    expected_status=ANY
-    Log    ${response.content}
-    Should Be Equal As Strings    ${response.status_code}    404
 
 OSCAR List User Secret Keys
-    [Documentation]    List the keys of the current user's secret with `list=true`.
+    [Documentation]    List the keys of the current user's secret.
     [Tags]    get    secret
     Update User Secret To Value    ${SECRET_KEY_B}    robot-value-list
-    ${response}=    GET With Defaults    url=${OSCAR_ENDPOINT}/system/secrets?list=true
+    ${response}=    GET With Defaults    url=${OSCAR_ENDPOINT}/system/secrets
     Log    ${response.content}
     Should Be Equal As Strings    ${response.status_code}    200
     ${keys}=    Evaluate    json.loads($response.content)    json
