@@ -147,7 +147,7 @@ Create Secret Ref Service File
     ${service_content}=    Set Service File VO    ${service_content}
     ${script_content}=    Get File    ${DATA_DIR}/00-cowsay-script.sh
     ${service_content}=    Set Service File Script    ${service_content}    ${script_content}
-    ${secrets}=    Create Dictionary    ${REF_ENV_NAME}={{oscar.${REF_SECRET_KEY}}}
+    ${secrets}=    Create Dictionary    ${REF_ENV_NAME}={{ oscar.${REF_SECRET_KEY }}}
     ${environment}=    Create Dictionary    secrets=${secrets}
     Set To Dictionary    ${service_content}[functions][oscar][0][robot-oscar-cluster]    name=${REF_SERVICE_NAME}
     Set To Dictionary    ${service_content}[functions][oscar][0][robot-oscar-cluster]    environment=${environment}
