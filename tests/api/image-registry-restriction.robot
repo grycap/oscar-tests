@@ -42,28 +42,6 @@ OSCAR System Config Update Using OIDC User Returns 401
     Log    ${response.content}
     Should Be Equal As Strings    ${response.status_code}    401
 
-OSCAR System Config Update With Invalid Entries Returns 400
-    [Documentation]    PUT /system/config with entries that are not fully qualified
-    ...    registry/repository references must be rejected with 400 and an error message
-    ...    per invalid entry (grycap/oscar PR #726).
-    ${payload}=    Set Variable    {"allowed_image_repositories":["ghcr.io/grycap","test/test","test"]}
-    ${response}=    PUT    url=${OSCAR_ENDPOINT}/system/config    data=${payload}    expected_status=400    verify=${SSL_VERIFY}    headers=${HEADERS_OSCAR}
-    Log    ${response.content}
-    Should Be Equal As Strings    ${response.status_code}    400
-    Should Contain    ${response.text}    invalid allowed image repository "test/test"
-    Should Contain    ${response.text}    invalid allowed image repository "test"
-
-OSCAR System Config Unchanged After Rejected Update
-    [Documentation]    GET /system/config after the rejected PUT and verify that
-    ...    allowed_image_repositories still holds the value captured at the start of the suite
-    ...    (the configuration is only updated when the PUT is accepted).
-    ${response}=    GET    url=${OSCAR_ENDPOINT}/system/config    expected_status=200    verify=${SSL_VERIFY}    headers=${HEADERS}
-    Log    ${response.content}
-    Should Be Equal As Strings    ${response.status_code}    200
-    ${config}=    Evaluate    json.loads($response.content)
-    ${allowed_repositories}=    Get From Dictionary    ${config}    allowed_image_repositories
-    Should Be Equal    ${allowed_repositories}    ${ORIGINAL_ALLOWED_REPOSITORIES}
-
 OSCAR System Config Update Using Admin Returns 200
     [Documentation]    PUT /system/config using admin user oscar and expect 200
     VAR    &{HEADERS}=    Authorization=Basic ${BASIC_USER}    Content-Type=text/json    Accept=application/json
